@@ -13,7 +13,7 @@ hoce1n.ir is designed as a production-ready portfolio application rather than a 
 - **Database-backed contact form** that validates submissions with Zod and stores messages through Prisma.
 - **Email notifications** via Resend with a reusable React email template.
 - **Typed application structure** with TypeScript, ESLint, Prettier, and dedicated configuration files.
-- **Dark-first presentation** with accessible skip navigation, global error handling, and not-found handling.
+- **Dark-first presentation** with accessible skip navigation, global error handling, and not-found handling. 
 
 ## Tech stack
 
