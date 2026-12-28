@@ -1,19 +1,10 @@
 import type { MetadataRoute } from "next"
-import { db } from "@/lib/db"
+import { getAllPublishedArticles } from "@/lib/data/articles"
 
 const siteUrl = "https://hoce1n.ir"
 
-export const dynamic = "force-dynamic"
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = await db.article.findMany({
-    where: { published: true },
-    select: {
-      slug: true,
-      updatedAt: true,
-    },
-    orderBy: [{ publishedAt: "desc" }, { order: "asc" }],
-  })
+  const articles = await getAllPublishedArticles()
 
   return [
     {
@@ -28,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...articles.map((article) => ({
       url: `${siteUrl}/articles/${encodeURIComponent(article.slug)}`,
-      lastModified: article.updatedAt,
+      lastModified: article.date ?? undefined,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
