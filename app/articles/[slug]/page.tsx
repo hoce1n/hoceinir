@@ -2,15 +2,17 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Calendar, Clock, Home } from "lucide-react"
-import { getArticleBySlug } from "@/lib/data/articles"
+import { getArticleBySlug, getArticleSlugs } from "@/lib/data/articles"
 import { getSiteSettings, getSocials } from "@/lib/data/content"
 import { Markdown } from "@/components/articles/Markdown"
 import { SiteFooter } from "@/components/layout/SiteFooter"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 
-export const dynamic = "force-dynamic"
-
 type Props = { params: Promise<{ slug: string }> }
+
+export function generateStaticParams() {
+  return getArticleSlugs().map((slug) => ({ slug }))
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params

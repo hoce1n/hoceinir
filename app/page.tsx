@@ -15,8 +15,6 @@ import {
   getUsesGroups,
 } from "@/lib/data/content"
 
-export const dynamic = "force-dynamic"
-
 export default async function Page() {
   const [site, about, articles, logs, projects, uses, socials] =
     await Promise.all([

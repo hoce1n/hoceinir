@@ -1,16 +1,14 @@
 "use client"
 
-import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
-import { Send, Loader2, Send as TgIcon } from "lucide-react"
+import { Send, Send as TgIcon } from "lucide-react"
 import { contactSchema, type ContactInput } from "@/lib/contact-schema"
-import { submitContactForm } from "@/app/actions"
 import { MagneticCard } from "@/components/fx/MagneticCard"
 import { Prompt } from "@/components/terminal/Prompt"
 import { cn } from "@/lib/utils"
-import type { SocialLinkItem } from "@/lib/data/content"
+import { CONTACT_EMAIL, type SocialLinkItem } from "@/lib/data/content"
 
 function Github() {
   return (
@@ -91,48 +89,22 @@ export function Contact({
   tip: string
   contactIntro: string
 }) {
-  const [submitting, setSubmitting] = useState(false)
   const {
     register,
     handleSubmit,
     reset,
-    setError,
-    clearErrors,
     formState: { errors },
   } = useForm<ContactInput>({ resolver: zodResolver(contactSchema) })
 
-  const onSubmit = async (data: ContactInput) => {
-    setSubmitting(true)
-    clearErrors()
+  const onSubmit = (data: ContactInput) => {
+    const subject = encodeURIComponent(`Contact from ${data.name}`)
+    const body = encodeURIComponent(`${data.message}\n\n— ${data.name}\n${data.email}`)
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
 
-    try {
-      const result = await submitContactForm(data)
-
-      if (!result.success) {
-        if (result.fieldErrors) {
-          for (const [field, messages] of Object.entries(result.fieldErrors)) {
-            const key = field as keyof ContactInput
-            setError(key, {
-              type: "server",
-              message: messages?.[0] ?? "invalid value",
-            })
-          }
-        }
-        toast.error("transmission failed", { description: result.error })
-        return
-      }
-
-      toast.success("Message transmitted ✓", {
-        description: `connection closed cleanly — thanks, ${result.firstName}.`,
-      })
-      reset()
-    } catch {
-      toast.error("connection dropped", {
-        description: "Something went wrong on our side. Try again in a bit.",
-      })
-    } finally {
-      setSubmitting(false)
-    }
+    toast.success("Message ready to send ✓", {
+      description: `your mail app should open — if it doesn't, email ${CONTACT_EMAIL} directly.`,
+    })
+    reset()
   }
 
   return (
@@ -193,16 +165,15 @@ export function Contact({
 
             <button
               type="submit"
-              disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.01] disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              {submitting ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Send className="size-4" />
-              )}
-              {submitting ? "transmitting..." : "send message"}
+              <Send className="size-4" />
+              send message
             </button>
+            <p className="font-mono text-xs text-muted-foreground">
+              {"// static form — opens your mail app addressed to "}
+              {CONTACT_EMAIL}
+            </p>
           </form>
 
           <div className="space-y-4">

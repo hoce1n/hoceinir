@@ -8,8 +8,6 @@ import { TerminalWindow } from "@/components/terminal/TerminalWindow"
 import { getAllPublishedArticles } from "@/lib/data/articles"
 import { getSiteSettings, getSocials } from "@/lib/data/content"
 
-export const dynamic = "force-dynamic"
-
 export const metadata: Metadata = {
   title: "articles · ~/hocein",
   description: "Published dev logs and tech poetry from hocein.",
