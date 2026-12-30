@@ -57,8 +57,8 @@ const SITE_SETTINGS: SiteSettingsData = {
   version: "v1.0.0",
   heroTitle: "Learning by building.",
   heroSubtitle:
-    "Hi, I'm `hocein` — a Full-Stack Developer who enjoys building modern applications with Next.js, React, TypeScript, PostgreSQL, and Prisma.",
-  stack: "next · ts · tailwind · go · prisma · postgres · better-auth",
+    "Hi, I'm `hocein` — a web developer focused on JavaScript and React, building my way toward full-stack development with TypeScript and Next.js.",
+  stack: "html · css · javascript · react · typescript · next.js · git",
   badgeText: "online",
   headerBrandLeft: "~/hocein",
   headerBrandRight: "portfolio.exe",
@@ -79,30 +79,31 @@ const SITE_SETTINGS: SiteSettingsData = {
 
 const ABOUT: AboutData = {
   name: "hocein",
-  role: "Full-Stack Dev / Linux SysAdmin",
-  loves: "Next.js, TS, Tailwind, Go, Prisma, Better-Auth",
-  currently: "tuning REST APIs, session cookies & cache layers",
-  philosophy: "ship neat, configure deeply, document later",
+  role: "Web Developer",
+  loves: "JavaScript, React, Linux, Networking",
+  currently: "Deepening my React knowledge and learning TypeScript & Next.js",
+  philosophy: "understand deeply, build consistently, keep learning",
   paragraphs: [
-    "I'm a software developer with a strong passion for the `Next.js` ecosystem (TypeScript + Tailwind), Go-powered API routes, and database orchestration via `Prisma` across SQLite, MySQL, and PostgreSQL.",
-    "I obsess over auth done right — `Better-Auth` sessions, HTTP-only cookies, and caching layers that keep REST endpoints fast without leaking state.",
+    "I'm a web developer who started with HTML and CSS, moved into JavaScript, and gradually found my way into React. I enjoy understanding how things work under the hood, not just learning how to use tools and frameworks.",
+    "My current focus is strengthening my JavaScript and React foundations while expanding into TypeScript and Next.js. Beyond web development, I'm interested in Linux, computer networks, and the infrastructure that makes the internet work.",
+    "I believe becoming a good developer takes more than knowing frameworks. It requires curiosity, problem-solving, solid fundamentals, and the ability to learn independently."
   ],
   stats: [
-    { k: "stack pillars", v: "5+" },
-    { k: "servers tamed", v: "30+" },
-    { k: "coffee.lock", v: "held" },
+    { k: "main language", v: "JS" },
+    { k: "frontend", v: "React" },
+    { k: "version control", v: "Git" },
   ],
 }
 
 const PROJECTS: ProjectItem[] = [
   {
-    id: "studyhall-saas",
-    title: "studyhall.saas",
+    id: "studivo",
+    title: "Studivo",
     blurb:
-      "Realtime study-hall management with live seating maps, attendance scans, and session analytics.",
-    tags: ["Next.js", "Prisma", "Postgres", "WebSockets"],
+      "A study-hall management platform built to simplify operations, manage students, and organize study sessions",
+    tags: ["Next.js", "TypeScript", "Prisma", "Postgres"],
     status: "live",
-    repo: "https://github.com/hoce1n/minimal-saas",
+    repo: "https://github.com/hoce1n/studivo",
     url: "https://studivo.ir",
   },
   {
@@ -143,28 +144,50 @@ const USES_GROUPS: UsesGroupItem[] = [
     group: "OS & Environment",
     cmd: "uname -a",
     items: [
-      "Linux Server Administration",
-      "Ubuntu 22.04 LTS",
-      "Git + GitHub CLI",
+      "Ubuntu Linux",
+      "Bash & CLI",
+      "Git + GitHub",
+      "Docker & Docker Compose"
     ],
   },
   {
     id: "web-frontend",
     group: "Web & Frontend",
     cmd: "ls ~/web",
-    items: ["Next.js", "Tailwind CSS", "TypeScript"],
+    items: [
+      "HTML & CSS",
+      "JavaScript",
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS · SCSS",
+      "Vite",
+    ],
   },
   {
     id: "backend-api",
     group: "Backend & API",
     cmd: "ls ~/api",
-    items: ["Go (Golang)", "REST API Routes", "Better-Auth · Sessions · Cookies"],
+    items: [
+      "Node.js",
+      "Bun",
+      "REST APIs",
+      "Prisma ORM",
+      "Better Auth",
+    ],
   },
   {
-    id: "database-cache",
-    group: "Database & Cache",
-    cmd: "ls ~/db",
-    items: ["Prisma ORM", "PostgreSQL / MySQL / SQLite", "Edge KV · Cache Layers"],
+    id: "database-infrastructure",
+    group: "Database & Infrastructure",
+    cmd: "ls ~/infrastructure",
+    items: [
+      "PostgreSQL",
+      "SQLite",
+      "Linux & Networking",
+      "DNS · HTTP · TCP/IP",
+      "Nginx · Cloudflare",
+      "VPS Deployment",
+    ],
   },
 ]
 
