@@ -95,46 +95,63 @@ const ABOUT: AboutData = {
   ],
 }
 
+
 const PROJECTS: ProjectItem[] = [
   {
     id: "studivo",
     title: "Studivo",
     blurb:
-      "A study-hall management platform built to simplify operations, manage students, and organize study sessions",
-    tags: ["Next.js", "TypeScript", "Prisma", "Postgres"],
+      "A study-hall management platform designed to simplify operations, manage students, and organize study sessions.",
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
     status: "live",
-    repo: "https://github.com/hoce1n/studivo",
+    repo: "https://github.com/hoce1n/studivo-web",
     url: "https://studivo.ir",
   },
   {
-    id: "deploy-orchestrator",
-    title: "deploy-orchestrator",
+    id: "runtimejs",
+    title: "Runtime.js",
     blurb:
-      "Tiny Go service that watches git tags, rebuilds container images, and rolls them out behind a REST gateway.",
-    tags: ["Go", "REST API", "Git"],
-    status: "wip",
-    repo: "https://github.com/hoce1n",
-    url: null,
-  },
-  {
-    id: "prisma-audit-log",
-    title: "prisma-audit-log",
-    blurb:
-      "Open-source Prisma extension that streams diffed mutations into an append-only audit table.",
-    tags: ["Prisma", "TypeScript", "OSS"],
+      "An interactive JavaScript learning environment featuring a sandboxed REPL and event-loop visualizer to explore how JavaScript executes code.",
+    tags: ["JavaScript", "TanStack Start", "Vite", "Acorn"],
     status: "live",
-    repo: "https://github.com/hoce1n",
-    url: null,
+    repo: "https://github.com/hoce1n/runtimejs",
+    url: "https://runtimejs.hoce1n.ir",
   },
   {
-    id: "better-auth-kit",
-    title: "better-auth-kit",
+    id: "bunmark",
+    title: "BunMark",
     blurb:
-      "Drop-in Better-Auth starter with HTTP-only cookie sessions, edge cache, and Prisma adapters for Postgres & MySQL.",
-    tags: ["Better-Auth", "Next.js", "Prisma"],
-    status: "archived",
-    repo: "https://github.com/hoce1n",
-    url: null,
+      "A runtime benchmarking platform that measures Bun performance under demanding workloads, with detailed timing, memory, and throughput metrics.",
+    tags: ["Bun", "TypeScript", "React", "Express", "Docker"],
+    status: "wip",
+    repo: "https://github.com/hoce1n/BunMark",
+    url: "https://bunmark.hoce1n.ir/",
+  },
+  {
+    id: "portal-pals-async-lab",
+    title: "Portal Pals",
+    blurb:
+      "An interactive Rick and Morty character explorer built to practice asynchronous JavaScript, API integration, request cancellation, and modular DOM-based architecture.",
+    tags: [
+      "JavaScript",
+      "Vite",
+      "Tailwind CSS",
+      "Fetch API",
+      "AbortController"
+    ],
+    status: "wip",
+    repo: "https://github.com/hoce1n/portal-pals-async-lab",
+    url: "https://meeseeks.hoce1n.ir",
+  },  
+  {
+    id: "taskspot",
+    title: "TaskSpot",
+    blurb:
+      "A lightweight task management application built with vanilla JavaScript, focusing on application logic, DOM manipulation, and clean code.",
+    tags: ["JavaScript", "HTML", "CSS", "Git"],
+    status: "wip",
+    repo: "https://github.com/hoce1n/taskSpot",
+    url: "https://task.hoce1n.ir/",
   },
 ]
 
