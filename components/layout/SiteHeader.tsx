@@ -13,6 +13,7 @@ export function SiteHeader({
   nav: { href: string; label: string }[]
 }) {
   const [scrolled, setScrolled] = useState(false)
+  
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()

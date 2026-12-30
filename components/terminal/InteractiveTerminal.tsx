@@ -21,27 +21,28 @@ const helpText: Line[] = [
 
 const stackText: Line[] = [
   { kind: "ok", text: "runtime environment:" },
-  { kind: "ok", text: "├── Frontend  :: Next.js (App Router) · TypeScript · Tailwind CSS" },
-  { kind: "ok", text: "├── Backend   :: Go (Golang) · REST Node API Routes · Microservices" },
-  { kind: "ok", text: "├── Database  :: Prisma ORM · PostgreSQL · MySQL · SQLite" },
-  { kind: "ok", text: "└── Security  :: Better-Auth · HTTP-Only Cookies · Session Caching" },
+  { kind: "ok", text: "├── Frontend  :: JavaScript · React · Next.js · TypeScript · Tailwind CSS" },
+  { kind: "ok", text: "├── Backend   :: Node.js · Bun · REST APIs · Next.js API Routes" },
+  { kind: "ok", text: "├── Database  :: Prisma ORM · PostgreSQL · SQLite" },
+  { kind: "ok", text: "└── Security  :: Better Auth · HTTP-Only Cookies · Session Management" },
 ];
 
 const authStatusText: Line[] = [
-  { kind: "ok", text: "[SUCCESS] Active session decrypted via server cookies." },
-  { kind: "out", text: "Tenant    :: hocein@root-domain" },
-  { kind: "out", text: "Strategy  :: Better-Auth Layer (Session-token)" },
-  { kind: "out", text: "Cache     :: HIT (Edge KV Storage)" },
-  { kind: "out", text: "Status    :: Connected to PostgreSQL cluster" },
+  { kind: "ok", text: "[SUCCESS] Authentication layer initialized." },
+  { kind: "out", text: "Identity  :: hocein@root-domain" },
+  { kind: "out", text: "Strategy  :: Better Auth · Session-based" },
+  { kind: "out", text: "Storage   :: PostgreSQL" },
+  { kind: "out", text: "Status    :: Application session ready" },
 ];
 
 const aboutText: Line[] = [
   { kind: "out", text: "[ok] loading developer profile..." },
   { kind: "out", text: "name        : hocein" },
-  { kind: "out", text: "role        : Full-Stack Dev / Linux SysAdmin" },
-  { kind: "out", text: "loves       : Next.js, Prisma, Go, clean shell scripts" },
-  { kind: "out", text: "currently   : building API gateways & auth middleware" },
-  { kind: "out", text: "philosophy  : ship neat, configure deeply, document later" },
+  { kind: "out", text: "role        : Web Developer" },
+  { kind: "out", text: "focus       : JavaScript, React & Full-Stack Development" },
+  { kind: "out", text: "interests   : Linux, Networking, Runtime Internals" },
+  { kind: "out", text: "currently   : deepening React, TypeScript & Next.js" },
+  { kind: "out", text: "philosophy  : understand deeply, build consistently, keep learning" },
   { kind: "out", text: "[done] exit 0" },
 ];
 

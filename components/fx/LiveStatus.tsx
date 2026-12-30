@@ -12,9 +12,27 @@ type Row = {
 };
 
 const rows: Row[] = [
-  { label: "CPU", task: "Optimizing Next.js Hydration", icon: Cpu, base: 42, jitter: 18 },
-  { label: "RAM", task: "Caching StudyHall Seating Maps", icon: MemoryStick, base: 61, jitter: 12 },
-  { label: "NET", task: "Rotating Better-Auth session cookies", icon: Activity, base: 24, jitter: 22 },
+  {
+    label: "JS",
+    task: "Mastering JavaScript & React",
+    icon: Cpu,
+    base: 72,
+    jitter: 12,
+  },
+  {
+    label: "WEB",
+    task: "Building Studivo & Web Projects",
+    icon: MemoryStick,
+    base: 64,
+    jitter: 15,
+  },
+  {
+    label: "NET",
+    task: "Exploring Linux & Networking",
+    icon: Activity,
+    base: 48,
+    jitter: 18,
+  },
 ];
 
 function useTick(ms = 1400) {
@@ -82,9 +100,9 @@ export function LiveStatus() {
       </ul>
 
       <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-3 font-mono text-[10px] text-muted-foreground">
-        <div>load: <span className="text-foreground">0.42 0.31 0.27</span></div>
-        <div>tasks: <span className="text-foreground">128</span></div>
-        <div>uptime: <span className="text-primary">∞</span></div>
+        <div>focus: <span className="text-foreground">WEB DEV</span></div>
+        <div>projects: <span className="text-foreground">05</span></div>
+        <div>mode: <span className="text-primary">LEARNING</span></div>
       </div>
     </div>
   );
